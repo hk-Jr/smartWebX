@@ -59,15 +59,105 @@ export const api = {
   },
 
   // Chat
-  askQuestion: async ({ question, conversation_id, top_k, similarity_threshold, document_ids, provider, model }) => {
+  askQuestion: async ({ question, conversation_id, top_k, similarity_threshold, document_ids, provider, model, source_type_filter }) => {
     const res = await fetch(`${API_BASE}/chat/ask`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question, conversation_id, top_k, similarity_threshold, document_ids, provider, model }),
+      body: JSON.stringify({ question, conversation_id, top_k, similarity_threshold, document_ids, provider, model, source_type_filter }),
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({ detail: 'Failed to answer question' }));
       throw new Error(err.detail || 'Failed to answer question');
+    }
+    return res.json();
+  },
+
+  // Live Stream
+  getStreamStatus: async () => {
+    const res = await fetch(`${API_BASE}/stream/status`);
+    if (!res.ok) throw new Error('Failed to fetch stream status');
+    return res.json();
+  },
+
+  getStreamMetrics: async () => {
+    const res = await fetch(`${API_BASE}/stream/metrics`);
+    if (!res.ok) throw new Error('Failed to fetch stream metrics');
+    return res.json();
+  },
+
+  startStream: async (speed = 1.0) => {
+    const res = await fetch(`${API_BASE}/stream/start`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ speed }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: 'Failed to start stream' }));
+      throw new Error(err.detail || 'Failed to start stream');
+    }
+    return res.json();
+  },
+
+  pauseStream: async () => {
+    const res = await fetch(`${API_BASE}/stream/pause`, {
+      method: 'POST',
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: 'Failed to pause stream' }));
+      throw new Error(err.detail || 'Failed to pause stream');
+    }
+    return res.json();
+  },
+
+  resetStream: async () => {
+    const res = await fetch(`${API_BASE}/stream/reset`, {
+      method: 'POST',
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: 'Failed to reset stream' }));
+      throw new Error(err.detail || 'Failed to reset stream');
+    }
+    return res.json();
+  },
+
+  triggerSpike: async (categories) => {
+    const categoryList = Array.isArray(categories) ? categories : [categories];
+    const res = await fetch(`${API_BASE}/stream/trigger-spike`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ categories: categoryList }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: 'Failed to trigger spike' }));
+      throw new Error(err.detail || 'Failed to trigger spike');
+    }
+    return res.json();
+  },
+
+  askStreamQuestion: async (question) => {
+    // Attempt /api/stream/ask first
+    try {
+      const res = await fetch(`${API_BASE}/stream/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question }),
+      });
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch {
+      // Fall through to /chat/ask
+    }
+
+    // Fallback to /api/chat/ask with source_type_filter: 'live_stream'
+    const res = await fetch(`${API_BASE}/chat/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, source_type_filter: 'live_stream' }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: 'Failed to answer stream question' }));
+      throw new Error(err.detail || 'Failed to answer stream question');
     }
     return res.json();
   },

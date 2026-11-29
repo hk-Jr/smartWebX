@@ -1,17 +1,18 @@
 import React from 'react';
 import {
   LayoutDashboard,
+  Activity,
   FileText,
   MessageSquareText,
   Search,
   Settings,
-  Sparkles,
-  Database
+  Sparkles
 } from 'lucide-react';
 
-export function Sidebar({ currentTab, setCurrentTab, documentCount }) {
+export function Sidebar({ currentTab, setCurrentTab, documentCount, isStreamActive }) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'stream', label: 'Live Stream', icon: Activity },
     { id: 'documents', label: 'Documents', icon: FileText, badge: documentCount > 0 ? documentCount : null },
     { id: 'chat', label: 'AI Assistant', icon: MessageSquareText },
     { id: 'search', label: 'Search Explorer', icon: Search },
@@ -56,7 +57,22 @@ export function Sidebar({ currentTab, setCurrentTab, documentCount }) {
                   <Icon size={17} className={active ? 'text-primary' : 'text-muted'} />
                   <span>{item.label}</span>
                 </div>
-                {item.badge !== null && (
+                {item.id === 'stream' && isStreamActive && (
+                  <span
+                    className="d-inline-flex align-items-center gap-1.5 px-2 py-0.5 rounded-pill"
+                    style={{
+                      fontSize: '10.5px',
+                      fontWeight: '600',
+                      backgroundColor: '#ecfdf5',
+                      color: '#047857',
+                      border: '1px solid #a7f3d0'
+                    }}
+                  >
+                    <span className="pulse-dot" style={{ width: '6px', height: '6px' }} />
+                    <span>LIVE</span>
+                  </span>
+                )}
+                {item.id !== 'stream' && item.badge !== null && item.badge !== undefined && (
                   <span
                     className="badge rounded-pill"
                     style={{

@@ -6,6 +6,7 @@ import { DocumentsView } from './components/Documents/DocumentsView';
 import { ChatView } from './components/Chat/ChatView';
 import { SearchView } from './components/Search/SearchView';
 import { SettingsView } from './components/Settings/SettingsView';
+import { StreamView } from './components/Stream/StreamView';
 import { api } from './api/client';
 
 export function App() {
@@ -13,19 +14,24 @@ export function App() {
   const [stats, setStats] = useState(null);
   const [documents, setDocuments] = useState([]);
   const [systemSettings, setSystemSettings] = useState(null);
+  const [isStreamActive, setIsStreamActive] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const loadData = async () => {
     setLoading(true);
     try {
-      const [s, docs, cfg] = await Promise.all([
+      const [s, docs, cfg, streamSt] = await Promise.all([
         api.getDashboardStats().catch(() => null),
         api.getDocuments().catch(() => []),
         api.getSettings().catch(() => null),
+        api.getStreamStatus().catch(() => null),
       ]);
       setStats(s);
       setDocuments(docs);
       setSystemSettings(cfg);
+      if (streamSt) {
+        setIsStreamActive(streamSt.status === 'active' || streamSt.is_running === true);
+      }
     } catch (err) {
       console.error('Failed to load initial data:', err);
     } finally {
@@ -52,6 +58,7 @@ export function App() {
         currentTab={currentTab}
         setCurrentTab={setCurrentTab}
         documentCount={documents.length}
+        isStreamActive={isStreamActive}
       />
 
       {/* Main Content Area */}
@@ -70,6 +77,13 @@ export function App() {
               loading={loading}
               onNavigate={setCurrentTab}
               onUploadSuccess={loadData}
+            />
+          )}
+
+          {currentTab === 'stream' && (
+            <StreamView
+              isStreamActive={isStreamActive}
+              setIsStreamActive={setIsStreamActive}
             />
           )}
 

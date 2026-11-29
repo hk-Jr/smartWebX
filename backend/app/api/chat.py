@@ -70,11 +70,13 @@ def ask_question(request: AskRequest, db: Session = Depends(get_db)):
     ollama_url = _get_setting_val(db, "ollama_base_url", settings.OLLAMA_BASE_URL)
 
     # 4. Semantic retrieval
+    source_filter = request.source_type_filter or "all"
     citations, context_str = retrieval_engine.retrieve(
         query=request.question,
         top_k=top_k,
         similarity_threshold=threshold,
         document_ids=request.document_ids,
+        source_type_filter=source_filter,
         gemini_key=gemini_key,
         openai_key=openai_key
     )

@@ -326,3 +326,152 @@ body {
 .plane-table tr:hover td {
   background-color: #fafbfc;
 }
+
+/* ========================================================
+   Live Stream Monitor Styling
+   ======================================================== */
+@keyframes pulse-live {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes pulse-amber {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+@keyframes pulse-flame {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  animation: pulse-live 1.8s infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.pulse-dot-amber {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #f59e0b;
+  animation: pulse-amber 1.8s infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.pulse-dot-idle {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #9ca3af;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Category cards */
+.stream-category-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.stream-category-card:hover {
+  border-color: #d1d5db;
+  box-shadow: var(--shadow-sm);
+}
+
+.stream-category-card.is-surging {
+  border-color: #fca5a5;
+  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.12);
+}
+
+.stream-category-card.is-dormant {
+  opacity: 0.68;
+  background-color: #f9fafb;
+}
+
+/* Operational Feed Terminal */
+.feed-terminal {
+  background-color: #0f172a;
+  border-radius: var(--radius-md);
+  border: 1px solid #1e293b;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  overflow-y: auto;
+  max-height: 380px;
+}
+
+.feed-item {
+  border-bottom: 1px solid #1e293b;
+  padding: 10px 14px;
+  transition: background-color 0.15s ease;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.feed-item:last-child {
+  border-bottom: none;
+}
+
+.feed-item:hover {
+  background-color: #1e293b;
+}
+
+/* Instant Prompt Pill */
+.qa-prompt-pill {
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #334155;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.qa-prompt-pill:hover:not(:disabled) {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.qa-prompt-pill:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+

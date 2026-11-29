@@ -7,6 +7,7 @@ class TaskIntent(str, Enum):
     CODING = "coding"
     REASONING = "reasoning"
     VISUAL_DIAGRAM = "visual_diagram"
+    OPERATIONAL_STREAM = "operational_stream"
 
 class PromptBrain:
     """
@@ -27,11 +28,15 @@ class PromptBrain:
         if re.search(r'\b(diagram|flowchart|visualize|architecture chart|sequence diagram|draw|visual representation)\b', q_lower):
             return TaskIntent.VISUAL_DIAGRAM
 
-        # 2. Coding intent
+        # 2. Operational / Real-time stream intent
+        if re.search(r'\b(spiking|spike|spikes|dormant|surge|surging|surges|orders|order velocity|traffic|live operations|operational|demand inversion|inversion phase|stream|stream engine|stream metrics)\b', q_lower):
+            return TaskIntent.OPERATIONAL_STREAM
+
+        # 3. Coding intent
         if re.search(r'\b(code|python|function|class|javascript|typescript|react|api|sql|script|algorithm|regex|bug|syntax|implement|method)\b', q_lower):
             return TaskIntent.CODING
 
-        # 3. Deep Analytical / Reasoning intent
+        # 4. Deep Analytical / Reasoning intent
         if re.search(r'\b(why|prove|reason|step-by-step|compare|contrast|tradeoffs|evaluate|analysis|implications|root cause)\b', q_lower):
             return TaskIntent.REASONING
 
@@ -55,7 +60,14 @@ class PromptBrain:
             "5. Never fabricate citations or source numbers.\n"
         )
 
-        if intent == TaskIntent.CODING:
+        if intent == TaskIntent.OPERATIONAL_STREAM:
+            specialized_directive = (
+                "\n### OPERATIONAL STREAM DIRECTIVES:\n"
+                "- When answering questions regarding live operations, orders, spikes, or market shifts, reference the operational event timestamps and specific order velocity numbers.\n"
+                "- Always highlight which categories are surging and which are dormant.\n"
+                "- Reference the specific phase and demand shifts corroborated by the operational log.\n"
+            )
+        elif intent == TaskIntent.CODING:
             specialized_directive = (
                 "\n### CODING & IMPLEMENTATION DIRECTIVES:\n"
                 "- Extract exact API signatures, data schemas, algorithms, and specifications from the excerpts.\n"

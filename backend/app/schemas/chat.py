@@ -10,6 +10,9 @@ class Citation(BaseModel):
     similarity_score: float
     content_snippet: str
     token_count: Optional[int] = 0
+    timestamp: Optional[str] = None
+    phase: Optional[str] = None
+    source_type: Optional[str] = None
 
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, description="User's query")
@@ -19,6 +22,7 @@ class AskRequest(BaseModel):
     document_ids: Optional[List[str]] = None
     provider: Optional[str] = None
     model: Optional[str] = None
+    source_type_filter: Optional[str] = None
 
 class AskResponse(BaseModel):
     conversation_id: str

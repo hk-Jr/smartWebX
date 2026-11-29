@@ -50,18 +50,31 @@ class VectorStore:
         self,
         query_embedding: List[float],
         top_k: int = 4,
-        document_ids: Optional[List[str]] = None
+        document_ids: Optional[List[str]] = None,
+        source_type: Optional[str] = None
     ) -> List[Dict[str, Any]]:
         """
-        Query nearest neighbors with optional document ID filter.
+        Query nearest neighbors with optional document ID and source_type filter.
         Returns a formatted list of matches with similarity scores.
         """
-        where_filter = None
+        conditions = []
         if document_ids:
             if len(document_ids) == 1:
-                where_filter = {"document_id": document_ids[0]}
+                conditions.append({"document_id": document_ids[0]})
             else:
-                where_filter = {"document_id": {"$in": document_ids}}
+                conditions.append({"document_id": {"$in": document_ids}})
+
+        if source_type == "live_stream":
+            conditions.append({"source_type": "live_stream"})
+        elif source_type == "document":
+            conditions.append({"source_type": {"$ne": "live_stream"}})
+
+        if not conditions:
+            where_filter = None
+        elif len(conditions) == 1:
+            where_filter = conditions[0]
+        else:
+            where_filter = {"$and": conditions}
 
         try:
             results = self.collection.query(
@@ -98,6 +111,13 @@ class VectorStore:
             })
 
         return hits
+
+    def delete_stream_chunks(self) -> None:
+        """Remove all chunks associated with live stream logs."""
+        try:
+            self.collection.delete(where={"source_type": "live_stream"})
+        except Exception as e:
+            print(f"[VectorStore] Delete stream chunks error: {e}")
 
     def delete_by_document_id(self, document_id: str) -> None:
         """Remove all chunks associated with a specific document."""

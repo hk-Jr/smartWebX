@@ -6,6 +6,8 @@ export function Header({ currentTab, settings, onQuickUpload, onNewChat }) {
     switch (currentTab) {
       case 'dashboard':
         return 'System Overview & Analytics';
+      case 'stream':
+        return 'Live Stream Monitor & Operational RAG';
       case 'documents':
         return 'Knowledge Base & Ingestion';
       case 'chat':

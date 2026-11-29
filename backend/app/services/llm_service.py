@@ -73,6 +73,16 @@ class LLMService:
         if not context or not context.strip():
             return "The uploaded documents do not contain sufficient information to answer this question."
 
+        if intent == TaskIntent.OPERATIONAL_STREAM and ("operational" in context.lower() or "orders/min" in context.lower() or "phase:" in context.lower()):
+            blocks = context.split("\n\n---\n\n")
+            log_entries = [b.strip() for b in blocks if b.strip()]
+            if log_entries:
+                return (
+                    "Based on the live operational logs, here is the current operational status:\n\n"
+                    + "\n\n".join(log_entries)
+                    + "\n\n*Information sourced directly from live operational stream telemetry.*"
+                )
+
         words = re.findall(r'\b[a-zA-Z0-9_-]{3,}\b', question.lower())
         q_terms = [w for w in words if w not in COMMON_STOPWORDS]
 

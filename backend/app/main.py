@@ -9,7 +9,8 @@ from app.api import (
     chat_router,
     dashboard_router,
     search_router,
-    settings_router
+    settings_router,
+    stream_router
 )
 
 @asynccontextmanager
@@ -43,6 +44,7 @@ app.include_router(chat_router, prefix=settings.API_PREFIX)
 app.include_router(dashboard_router, prefix=settings.API_PREFIX)
 app.include_router(search_router, prefix=settings.API_PREFIX)
 app.include_router(settings_router, prefix=settings.API_PREFIX)
+app.include_router(stream_router, prefix=settings.API_PREFIX)
 
 @app.get("/api/health", tags=["system"])
 def health_check():

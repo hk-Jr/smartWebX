@@ -96,7 +96,8 @@ class IngestionService:
                     "document_name": doc.original_name,
                     "page_number": c.page_number,
                     "chunk_index": c.chunk_index,
-                    "token_count": c.token_count
+                    "token_count": c.token_count,
+                    "source_type": "document"
                 }
                 for c in chunks
             ]
