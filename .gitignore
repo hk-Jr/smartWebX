@@ -2,24 +2,29 @@
 __pycache__/
 *.py[cod]
 *$py.class
-backend/venv/
+venv/
+.venv/
 .pytest_cache/
+.ipynb_checkpoints/
 *.sqlite
 *.sqlite3
-backend/data/uploads/*
-backend/data/chroma/*
-backend/data/chroma/**/*
-backend/data/rag_system.db*
-!backend/data/uploads/.gitkeep
-!backend/data/chroma/.gitkeep
 
-# Node / Frontend
-frontend/node_modules/
+# Legacy Backup & Service Data (keep .gitkeep)
+data/legacy/
+ai-service/data/chroma/*
+!ai-service/data/chroma/.gitkeep
+ai-service/models/*
+!ai-service/models/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Node / Backend / Frontend
+node_modules/
 frontend/dist/
 frontend/.tmp/
 
-# OS & Environment
+# Environment & OS
 .env
+!.env.example
 .DS_Store
 Thumbs.db
-
